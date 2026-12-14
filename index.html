@@ -1131,6 +1131,27 @@
     z-index: -1;
     border-radius: 2px;
   }
+  .project-link { display:inline-block; margin-top:14px; color:var(--brown); font-weight:600; text-underline-offset:4px; }
+  .project-card .project-link { margin-top:16px; }
+  .nav-links a { white-space:nowrap; }
+  .freelance-cta { margin-top:28px; font-size:1.05rem; }
+  .project-points { margin:0 0 16px 18px; font-size:.88rem; line-height:1.65; color:var(--brown); }
+  .nav-cta { white-space:nowrap !important; }
+  .fl-wrap { position:relative; z-index:2; }
+  .fl-tiles { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .fl-tile { border-radius:120px 120px 20px 20px; padding:28px 20px; text-align:center; color:var(--brown); }
+  .fl-tile span { display:grid; place-items:center; width:58px; height:58px; margin:0 auto 20px; border-radius:50%; background:#FFF8EE; font-size:1.2rem; font-weight:700; }
+  .fl-tile h3 { font-size:1.15rem; line-height:1.3; margin:0 0 10px; }
+  .fl-tile p { font-size:.9rem; line-height:1.6; margin:0; }
+  .fl-steps { list-style:none; display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin:40px 0; padding:0; counter-reset:s; }
+  .fl-steps li { counter-increment:s; text-align:center; border-top:2px dashed #EACB74; padding-top:0; font-size:.92rem; }
+  .fl-steps li::before { content:counter(s); display:grid; place-items:center; width:36px; height:36px; margin:-19px auto 12px; border-radius:50%; background:#EACB74; font-weight:700; }
+  .fl-steps b { display:block; font-size:1.05rem; }
+  .fl-bar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; background:#FFF8EE; border:1px solid #EACB74; border-radius:99px; padding:14px 14px 14px 32px; }
+  .fl-bar p { margin:0; font-size:1.15rem; }
+  .fl-bar a { background:var(--brown); color:#FFF8EE; padding:13px 30px; border-radius:99px; text-decoration:none; font-weight:600; }
+  @media (max-width:900px) { .fl-tiles { grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px) { .fl-tiles,.fl-steps { grid-template-columns:1fr; } .fl-bar { border-radius:24px; padding:22px; } }
 </style>
 </head>
 <body>
@@ -1147,6 +1168,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#experience">Experience</a></li>
+    <li><a href="#freelance">Freelance</a></li>
     <li><a href="#skills">Skills</a></li>
   </ul>
   <a href="#contact" class="nav-cta nav-links">Let's Talk</a>
@@ -1187,6 +1209,7 @@
       </div>
       <div class="profile-divider"></div>
       <div class="sidebar-tags">
+        <span class="tag tag-yellow">AI Evaluation</span>
         <span class="tag tag-yellow">Machine Learning</span>
         <span class="tag tag-peach">Data Science</span>
         <span class="tag tag-sage">GCP</span>
@@ -1194,7 +1217,7 @@
         <span class="tag tag-blue">Power BI</span>
       </div>
       <div class="profile-divider"></div>
-      <a href="resume_matia.docx"
+      <a href="Matia_Nabiha_Jamal_Resume.pdf"
       download
       class="btn-resume">
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1v8M4 6l3 3 3-3M2 11h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1210,7 +1233,7 @@
         <a href="https://medium.com/@matianabiha" target="_blank" class="social-btn" title="Medium">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M9.025 8c0 2.485-2.02 4.5-4.513 4.5A4.506 4.506 0 0 1 0 8c0-2.486 2.02-4.5 4.512-4.5A4.506 4.506 0 0 1 9.025 8zm4.95 0c0 2.34-1.01 4.236-2.256 4.236-1.246 0-2.256-1.897-2.256-4.236 0-2.34 1.01-4.236 2.256-4.236 1.246 0 2.256 1.897 2.256 4.236zM16 8c0 2.096-.355 3.795-.794 3.795-.438 0-.793-1.7-.793-3.795 0-2.096.355-3.795.794-3.795.438 0 .793 1.699.793 3.795z"/></svg>
         </a>
-        <a href="mailto:matianabiha@gmail.com" class="social-btn" title="Email">
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=matianabiha@gmail.com" target="_blank" rel="noopener" class="social-btn" title="Email">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414.05 3.555zM0 4.697v7.104l5.803-3.558L0 4.697zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586l-1.239-.757zm3.436-.586L16 11.801V4.697l-5.803 3.546z"/></svg>
         </a>
       </div>
@@ -1343,12 +1366,18 @@
 
       <div class="pub-card reveal">
         <div class="pub-title-label">Publications</div>
+        <div class="pub-entry" style="padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #EACB74">
+          <div class="pub-name">Artificial Intelligence for Bridge Defect Detection and Maintenance Decision-Making: A Systematic Survey</div>
+          <div class="pub-venue">IEEE conference paper &mdash; NMIC 2026</div>
+          <div class="pub-status-row">
+            <span class="pub-status">Accepted</span>
+          </div>
+        </div>
         <div class="pub-entry">
           <div class="pub-name">Wound Analysis Detection: A CNN Approach to Severity Assessment for First-Line Care</div>
           <div class="pub-venue">Book chapter &mdash; IIP Series</div>
           <div class="pub-status-row">
             <span class="pub-status">Accepted</span>
-            <span class="pub-doi">DOI not yet published</span>
           </div>
         </div>
       </div>
@@ -1369,50 +1398,49 @@
   <div class="projects-grid">
     <div class="project-card reveal">
       <div class="project-card-accent acc-yellow"></div>
-      <div class="project-name">Wound Detection &amp; Severity Analysis</div>
-      <p class="project-desc">CNN-based deep learning model that detects wound types and classifies severity levels from medical images — for both humans and animals. Built with image preprocessing, augmentation, and multi-class classification pipelines.</p>
-      <div class="project-tags">
-        <span class="tag tag-yellow">Python</span>
-        <span class="tag tag-peach">TensorFlow</span>
-        <span class="tag tag-sage">OpenCV</span>
-        <span class="tag tag-pink">CNN</span>
-      </div>
+      <div class="project-name">Bridge Maintenance Decision Framework</div>
+      <p class="project-desc">A hybrid AI system that turns damage detections into prioritised, budget-aware maintenance decisions a human can audit.</p>
+      <ul class="project-points"><li>YOLO detection layer feeding LangGraph agents for risk, planning, validation and reporting</li><li>Validation agent escalates conflicting recommendations for human review</li><li>Prototype evaluated on synthetic bridge data</li></ul>
+      <div class="project-tags"><span class="tag tag-yellow">Python</span><span class="tag tag-peach">LangGraph</span><span class="tag tag-sage">YOLO</span><span class="tag tag-pink">Streamlit</span></div>
+      <a class="project-link" href="https://github.com/f1matia/bridge-maintenance-ai" target="_blank" rel="noopener">View code on GitHub</a>
     </div>
-
     <div class="project-card reveal">
       <div class="project-card-accent acc-peach"></div>
-      <div class="project-name">Waste Management Anomaly Detection</div>
-      <p class="project-desc">ML system for detecting anomalies in waste management and monitoring pipelines. Uses statistical and model-based techniques to flag irregular patterns in sensor and operational data — built during my internship at Blackspire.</p>
-      <div class="project-tags">
-        <span class="tag tag-yellow">Python</span>
-        <span class="tag tag-peach">Scikit-learn</span>
-        <span class="tag tag-blue">ML</span>
-        <span class="tag tag-sage">pandas</span>
-      </div>
+      <div class="project-name">StatIntel</div>
+      <p class="project-desc">A full-stack workforce intelligence platform that shows statistical organisations where officer skills fall short.</p>
+      <ul class="project-points"><li>Readiness analytics, competency heatmaps and weighted skill-gap scoring</li><li>JWT authentication with Argon2 password hashing</li><li>Built collaboratively</li></ul>
+      <div class="project-tags"><span class="tag tag-yellow">FastAPI</span><span class="tag tag-peach">PostgreSQL</span><span class="tag tag-sage">Chart.js</span><span class="tag tag-pink">Docker</span></div>
+      <a class="project-link" href="https://github.com/f1matia/StatIntel" target="_blank" rel="noopener">View code on GitHub</a>
     </div>
-
     <div class="project-card reveal">
       <div class="project-card-accent acc-sage"></div>
-      <div class="project-name">BioOrb — Microplastic Detection</div>
-      <p class="project-desc">Environmental sustainability project that detects microplastics in water samples using computer vision and deep learning. Contributes to early monitoring of water contamination using image-based classification.</p>
-      <div class="project-tags">
-        <span class="tag tag-yellow">Python</span>
-        <span class="tag tag-peach">YOLOv8</span>
-        <span class="tag tag-sage">Streamlit</span>
-        <span class="tag tag-blue">CV</span>
-      </div>
+      <div class="project-name">NOVA Ultra</div>
+      <p class="project-desc">An MVP backend for AI agents where people approve actions before they are rerun.</p>
+      <ul class="project-points"><li>Token streaming over SSE and NDJSON</li><li>Rate limiting, background workers and pluggable vector stores</li><li>Containerised, with integration tests</li></ul>
+      <div class="project-tags"><span class="tag tag-yellow">FastAPI</span><span class="tag tag-peach">pgvector</span><span class="tag tag-sage">Celery</span><span class="tag tag-pink">Docker</span></div>
+      <a class="project-link" href="https://github.com/f1matia/nova-ultra-supervisord" target="_blank" rel="noopener">View code on GitHub</a>
     </div>
-
     <div class="project-card reveal">
       <div class="project-card-accent acc-pink"></div>
-      <div class="project-name">Real-Time Sales Analytics Dashboard</div>
-      <p class="project-desc">Interactive Power BI dashboard for monitoring revenue trends, product performance, and business KPIs. Automated data refresh cut reporting turnaround from 2 days to 4 hours. Delivered decision-ready insights to management.</p>
-      <div class="project-tags">
-        <span class="tag tag-blue">Power BI</span>
-        <span class="tag tag-yellow">Excel</span>
-        <span class="tag tag-sage">DAX</span>
-        <span class="tag tag-pink">Analytics</span>
-      </div>
+      <div class="project-name">Wound Type Classification</div>
+      <p class="project-desc">A convolutional neural network that sorts wound images into 10 categories.</p>
+      <ul class="project-points"><li>Image preprocessing and augmentation pipeline</li><li>Trained and validated on about 2,900 labelled images</li></ul>
+      <div class="project-tags"><span class="tag tag-yellow">Python</span><span class="tag tag-peach">TensorFlow</span><span class="tag tag-sage">CNN</span></div>
+      <a class="project-link" href="https://github.com/f1matia/wound-detection" target="_blank" rel="noopener">View code on GitHub</a>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-card-accent acc-yellow"></div>
+      <div class="project-name">Waste Management Anomaly Detection</div>
+      <p class="project-desc">Anomaly detection that flags irregular patterns in waste monitoring pipelines.</p>
+      <ul class="project-points"><li>Statistical and model-based techniques on sensor and operational data</li><li>Built during my internship at Blackspire</li></ul>
+      <div class="project-tags"><span class="tag tag-yellow">Python</span><span class="tag tag-peach">Scikit-learn</span><span class="tag tag-sage">pandas</span></div>
+    </div>
+    <div class="project-card reveal">
+      <div class="project-card-accent acc-peach"></div>
+      <div class="project-name">BioOrb: Microplastic Detection</div>
+      <p class="project-desc">A computer vision system for spotting microplastics in water samples.</p>
+      <ul class="project-points"><li>Image-based detection with deep learning</li><li>Aimed at early monitoring of water contamination</li></ul>
+      <div class="project-tags"><span class="tag tag-yellow">Python</span><span class="tag tag-peach">YOLOv8</span><span class="tag tag-sage">Streamlit</span></div>
     </div>
   </div>
 </section>
@@ -1433,12 +1461,12 @@
     <div class="exp-card reveal">
       <div class="exp-header">
         <div>
-          <div class="exp-role">AI Data Annotator (Freelance)</div>
+          <div class="exp-role">AI Trainer &amp; Evaluator (Freelance)</div>
           <div class="exp-company">Deccan AI &nbsp;·&nbsp; Remote</div>
         </div>
         <div class="exp-date">Jan 2026 — ongoing</div>
       </div>
-      <p class="exp-desc">Annotating and evaluating multi-domain data — conversational, code, and text — and diagnosing why models get it wrong.</p>
+      <p class="exp-desc">Training and evaluating AI models: reviewing code, scoring outputs against rubrics and diagnosing why models get it wrong.</p>
       <ul class="exp-points">
         <li>Annotated and evaluated multi-domain data across conversational, code, and text tasks, using Python for code-based work on task-based assignments (2–4 hrs each).</li>
         <li>Diagnosed and documented model failure modes in Python code outputs, debugging logic errors and writing clear explanations for why generated code failed or deviated from expected behavior.</li>
@@ -1453,13 +1481,13 @@
           <div class="exp-role">Data Engineer Intern</div>
           <div class="exp-company">Credencer Technologies &nbsp;·&nbsp; Hybrid</div>
         </div>
-        <div class="exp-date">Jul 2026 — ongoing</div>
+        <div class="exp-date">Jul 2026 — Present</div>
       </div>
       <p class="exp-desc">Building a predictive model with integrated AI/ML components, from raw data to trained features.</p>
       <ul class="exp-points">
         <li>Building a predictive model with integrated AI/ML components, covering data preparation, feature pipelines, and model iteration.</li>
         <li>Working with data pipelines using Apache Spark and DBeaver to process and structure data for model development.</li>
-        <li>Managing the Supabase (PostgreSQL) backend: writing versioned schema migrations, consolidating duplicate tables, and adding triggers to keep user records in sync across services.</li>
+        <li>Managing the Supabase (PostgreSQL) backend: writing versioned schema migrations, consolidating duplicate tables and adding triggers to keep user records in sync across services.</li>
         <li>Documented schema governance practices for the team so migrations stay reviewable and the database schema does not drift between environments.</li>
       </ul>
     </div>
@@ -1498,6 +1526,21 @@
       </ul>
     </div>
 
+  </div>
+</section>
+
+<section id="freelance">
+  <div class="section-header reveal">
+    <div>
+      <div class="section-title">Freelance</div>
+      <div class="section-title-hand">Open to projects</div>
+    </div>
+    <div class="section-line"></div>
+  </div>
+  <div class="fl-wrap reveal">
+    <div class="fl-tiles"><article class="fl-tile" style="background:#F5E4A8"><span aria-hidden="true">✓</span><h3>AI model evaluation</h3><p>Chat, code and text outputs scored against a rubric, with the reasoning written down.</p></article><article class="fl-tile" style="background:#F6DCCB"><span aria-hidden="true">&lt;/&gt;</span><h3>Code review for AI output</h3><p>Logic errors in generated Python traced and explained clearly.</p></article><article class="fl-tile" style="background:#DCE8DA"><span aria-hidden="true">≡</span><h3>Rubrics and training data</h3><p>Clear scoring criteria, consistent labels and edge cases flagged early.</p></article><article class="fl-tile" style="background:#F3DCDC"><span aria-hidden="true">◇</span><h3>ML and data builds</h3><p>Prototype models, data pipelines, PostgreSQL backends and Docker deployment.</p></article></div>
+    <ol class="fl-steps"><li><b>Brief</b>Share the task, data and deadline.</li><li><b>Sample</b>We agree on scope using a small sample.</li><li><b>Deliver</b>You receive the work with notes you can check.</li></ol>
+    <div class="fl-bar"><p>Have an AI or data task in mind?</p><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=matianabiha@gmail.com&amp;su=Project%20enquiry" target="_blank" rel="noopener">Start a project</a></div>
   </div>
 </section>
 
@@ -1671,7 +1714,7 @@
     <div>
       <div class="contact-heading">Got something<br>interesting?</div>
       <p class="contact-sub">
-        Open to internships, research collaborations, freelance data work, and interesting conversations about data, ML, and building things that matter.
+        Open to freelance AI evaluation and data projects, internships, research collaborations, and interesting conversations about data, ML, and building things that matter.
       </p>
       <p style="margin-top:16px; font-family:var(--font-body); font-style:italic; font-size:1rem; color:var(--brown-light);">
         Always happy to hear from you.
@@ -1679,7 +1722,7 @@
     </div>
 
     <div class="contact-links">
-      <a href="mailto:matianabiha@gmail.com" class="contact-link">
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=matianabiha@gmail.com" target="_blank" rel="noopener" class="contact-link">
         <div class="contact-link-icon">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1" y="3" width="14" height="10" rx="1.5" stroke="#4A3428" stroke-width="1.3"/><path d="M1 5l7 5 7-5" stroke="#4A3428" stroke-width="1.3"/></svg>
         </div>
